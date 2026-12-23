@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2X Client | Lightweight Fabric client mod for Minecraft 1.21.11</title>
+  <meta name="description" content="2X Client is a lightweight client-side Fabric mod for Minecraft 1.21.11 with keystrokes, CPS, armor and potion status, zoom, waypoints and a drag-and-drop HUD editor.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="2X Client | Lightweight Fabric client mod for Minecraft 1.21.11">
+  <meta property="og:description" content="Switch on the HUD you need and drag it where you want. Keystrokes, CPS, armor and potion status, zoom, waypoints and more.">
+  <!-- After you publish, change this to the full address, for example https://itsrudronil.github.io/assets/og.png -->
+  <meta property="og:image" content="assets/og.png">
+  <meta name="theme-color" content="#101830">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Pixelify+Sans:wght@400;600&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="2X Client home"><img src="assets/logo.png" alt="2X" width="50" height="30"></a>
+    <nav aria-label="Main">
+      <a href="index.html" aria-current="page">Client</a>
+      <a href="tierlist.html">Tier list</a>
+    </nav>
+    <a class="btn btn-red btn-small" href="https://modrinth.com/mod/2x-client">Download</a>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <h1>Switch on the HUD you need. Drag it where you want.</h1>
+    <p class="lead">2X Client is a light client-side mod for Minecraft 1.21.11 on Fabric. It adds keystrokes and CPS, armor and potion status, zoom, waypoints and a menu where every module can be turned on or off.</p>
+    <div class="actions">
+      <a class="btn btn-red" href="https://modrinth.com/mod/2x-client">Download on Modrinth</a>
+      <a class="btn" href="tierlist.html">Open the tier list</a>
+    </div>
+    <p class="fine">Free to use. Needs Java 21, Fabric Loader and Fabric API.</p>
+  </section>
+
+  <!-- Live demo: this scene reacts to your keyboard and mouse, and the menu is a replica of the real one. -->
+  <section class="stage" aria-label="Interactive demo of the 2X Client HUD">
+    <div class="scene" id="scene" tabindex="0" aria-describedby="scene-hint">
+      <svg class="world" viewBox="0 0 160 90" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" aria-hidden="true">
+        <g fill="#ffffff" opacity="0.92">
+          <rect x="14" y="12" width="24" height="3"/><rect x="18" y="9" width="12" height="3"/>
+          <rect x="88" y="18" width="28" height="3"/><rect x="94" y="15" width="14" height="3"/>
+          <rect x="132" y="9" width="20" height="3"/><rect x="136" y="6" width="10" height="3"/>
+        </g>
+        <path d="M0 58H18V54H42V51H68V55H92V50H118V53H146V50H160V90H0Z" fill="#4f9150"/>
+        <g>
+          <rect x="30" y="46" width="4" height="14" fill="#6b4a2b"/>
+          <rect x="22" y="36" width="20" height="10" fill="#2d6a35"/><rect x="25" y="31" width="14" height="5" fill="#2d6a35"/>
+          <rect x="118" y="50" width="4" height="10" fill="#6b4a2b"/>
+          <rect x="112" y="42" width="16" height="8" fill="#2d6a35"/><rect x="115" y="38" width="10" height="4" fill="#2d6a35"/>
+        </g>
+        <g>
+          <rect x="66" y="46" width="40" height="22" fill="#8b5a34"/>
+          <rect x="62" y="41" width="48" height="6" fill="#6a2f2a"/><rect x="68" y="37" width="36" height="4" fill="#6a2f2a"/>
+          <rect x="72" y="52" width="7" height="8" fill="#cfe7ff"/><rect x="93" y="52" width="7" height="8" fill="#cfe7ff"/>
+          <rect x="82" y="55" width="8" height="13" fill="#4a3320"/>
+        </g>
+        <rect x="0" y="66" width="160" height="4" fill="#73c24d"/>
+        <rect x="0" y="70" width="160" height="20" fill="#8c919b"/>
+        <g fill="#7b808a"><rect x="0" y="76" width="160" height="1"/><rect x="0" y="82" width="160" height="1"/>
+          <rect x="20" y="70" width="1" height="6"/><rect x="58" y="70" width="1" height="6"/><rect x="104" y="70" width="1" height="6"/><rect x="138" y="70" width="1" height="6"/>
+          <rect x="8" y="76" width="1" height="6"/><rect x="44" y="76" width="1" height="6"/><rect x="82" y="76" width="1" height="6"/><rect x="122" y="76" width="1" height="6"/>
+        </g>
+      </svg>
+
+      <div class="hud">
+        <div class="hud-tl">
+          <div class="hud-title">2X CLIENT</div>
+          <div class="hud-lines">
+            <div data-hud="fps" id="h-fps">143 FPS</div>
+            <div data-hud="ping" id="h-ping">Ping: 14 ms</div>
+            <div data-hud="xyz" id="h-xyz">XYZ: 26.8 / 64.0 / 5.6</div>
+            <div data-hud="facing">Facing: W (270&deg;)</div>
+            <div data-hud="speed" id="h-speed">Speed: 0.00 b/s</div>
+            <div data-hud="server">Server: Singleplayer</div>
+            <div data-hud="clock" id="h-clock">10:24:00 AM</div>
+            <div data-hud="cps" id="h-cps">CPS: 0 | 0</div>
+            <div data-hud="reach" id="h-reach">Reach: -</div>
+            <div data-hud="jump">Jump Reset: 3/5 (60%)</div>
+            <div data-hud="attack" id="h-attack">Attack: 100%</div>
+            <div data-hud="item">Diamond Sword<br>Durability: 1480/1561</div>
+            <div data-hud="minif3">Block 26 64 5<br>Chunk 1 0<br>Biome minecraft:plains<br>Light 15</div>
+          </div>
+          <div class="hud-armor" data-hud="armor" id="h-armor"></div>
+        </div>
+
+        <div class="hud-tr">
+          <div data-hud="potions" id="h-potions"></div>
+          <div data-hud="waypoints" id="h-wp" style="margin-top:0.6cqw;color:#ffd155">&uarr; Spawn 120m</div>
+        </div>
+
+        <div class="bossbar" data-hud="bossbar"><span>Ender Dragon</span><div class="bar"><i></i></div></div>
+        <div class="scoreboard" data-hud="scoreboard"><b>Duel</b><div><span>Kills</span><span>12</span></div><div><span>Streak</span><span>4</span></div></div>
+
+        <div class="keys" data-hud="keys" id="h-keys">
+          <div class="k k-w" data-key="KeyW">W</div>
+          <div class="k k-a" data-key="KeyA">A</div>
+          <div class="k k-s" data-key="KeyS">S</div>
+          <div class="k k-d" data-key="KeyD">D</div>
+          <div class="k k-l" id="k-l">LMB<small id="k-l-n">0 CPS</small></div>
+          <div class="k k-r" id="k-r">RMB<small id="k-r-n">0 CPS</small></div>
+          <div class="k k-sp" data-key="Space"></div>
+        </div>
+
+        <div class="crosshair" data-hud="crosshair" aria-hidden="true"><i class="h1"></i><i class="h2"></i><i class="v1"></i><i class="v2"></i><i class="dot"></i></div>
+
+        <div class="hotbar" id="h-hotbar"></div>
+      </div>
+
+      <div class="scene-hint" id="scene-hint">Press W A S D, click the scene, or open the menu</div>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false">Menu (Right Shift)</button>
+
+      <div class="menu" id="menu" role="dialog" aria-label="2X Client menu (demo)" hidden>
+        <div class="menu-head"><b>2X CLIENT</b><span>by Its Rudronil</span></div>
+        <div class="menu-body">
+          <div class="menu-tabs" id="menu-tabs" role="tablist" aria-label="Module categories"></div>
+          <div class="menu-grid" id="menu-grid"></div>
+        </div>
+        <div class="menu-foot">This is a replica of the in-game menu. Switch modules on or off and watch the HUD change.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="inside">
+    <h2>What is inside</h2>
+    <dl class="parts">
+      <dt>HUD</dt>
+      <dd>Keystrokes with a CPS counter, FPS, ping, coordinates, direction, speed, server address, a clock, armor status, held item info and potion timers.</dd>
+      <dt>Combat</dt>
+      <dd>The reach of your last hit, a jump reset counter, your attack charge, and ender pearl and golden apple cooldowns.</dd>
+      <dt>Visual</dt>
+      <dd>A custom crosshair, fullbright, hold-to-zoom, a compact F3 readout, and switches to hide the scoreboard and the boss bar.</dd>
+      <dt>Utility</dt>
+      <dd>Toggle sprint, waypoints with distance arrows, and FPS Boost, which turns down shadows, clouds and particles while it is on.</dd>
+      <dt>Layout</dt>
+      <dd>Open the menu with <kbd>Right Shift</kbd>, press Edit HUD and drag any element. Your layout is saved automatically.</dd>
+    </dl>
+  </section>
+
+  <section class="section" id="install">
+    <h2>Install it in three steps</h2>
+    <ol class="steps">
+      <li>
+        <div>
+          <h3>Install Fabric</h3>
+          <p>Run the <a href="https://fabricmc.net/use/installer/">Fabric installer</a>, choose Minecraft 1.21.11 and click Install.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Add Fabric API</h3>
+          <p>Download the 1.21.11 version of <a href="https://modrinth.com/mod/fabric-api">Fabric API</a> and put it in your <code>mods</code> folder.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Add 2X Client</h3>
+          <p>Download the jar from <a href="https://modrinth.com/mod/2x-client">Modrinth</a> and drop it in the same folder. On Windows, press <kbd>Win</kbd> + <kbd>R</kbd> and type <code>%appdata%\.minecraft\mods</code> to open it. Start the Fabric profile and press <kbd>Right Shift</kbd> in game.</p>
+        </div>
+      </li>
+    </ol>
+    <p class="fine" style="margin-top:1.2rem;max-width:52rem">For the best FPS, install Sodium, Lithium and FerriteCore next to 2X Client.</p>
+  </section>
+
+  <section class="section" id="faq">
+    <h2>Questions</h2>
+    <div class="faq">
+      <details>
+        <summary>Do I need to install it on the server?</summary>
+        <p>No. 2X Client only changes what you see on your own screen, so you install it on your computer and nowhere else.</p>
+      </details>
+      <details>
+        <summary>Is it allowed on servers?</summary>
+        <p>2X Client does not send anything extra to servers, but every server has its own rules. Some ban zoom or fullbright, so read your server's rules before you switch those on.</p>
+      </details>
+      <details>
+        <summary>Which Minecraft versions work?</summary>
+        <p>Minecraft 1.21.11 on Fabric. A version for 26.1 is being worked on.</p>
+      </details>
+      <details>
+        <summary>My FPS is low. What can I do?</summary>
+        <p>Install Sodium, Lithium and FerriteCore, then turn on FPS Boost in the Utility tab of the 2X menu.</p>
+      </details>
+      <details>
+        <summary>Can I include it in a modpack?</summary>
+        <p>Yes, as long as you use the official, unmodified release, credit "2X Client by Its Rudronil" and link to this page.</p>
+      </details>
+      <details>
+        <summary>Where do I report a bug?</summary>
+        <p>Open an issue on <a href="https://github.com/itsrudronil/mod/issues">GitHub</a> and say which Minecraft version and other mods you use.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="index.html">Client</a>
+      <a href="tierlist.html">Tier list</a>
+      <a href="https://modrinth.com/mod/2x-client">Modrinth</a>
+      <a href="https://github.com/itsrudronil/mod">GitHub</a>
+    </nav>
+    <p>&copy; 2026 Its Rudronil. All rights reserved. The 2X Client name and logo may not be used for other projects.</p>
+    <p>2X Client is not an official Minecraft product. It is not approved by or associated with Mojang Studios or Microsoft.</p>
+  </div>
+</footer>
+
+<script src="js/hero.js"></script>
+</body>
+</html>
