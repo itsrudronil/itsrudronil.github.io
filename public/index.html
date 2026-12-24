@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home TV</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: light dark; --bg: #eef1f8; --panel: #fff; --text: #172044; --muted: #5b6488; --accent: #3448d6; }
+@media (prefers-color-scheme: dark) { :root { --bg: #10163a; --panel: #19214f; --text: #eef0ff; --muted: #a5acd8; --accent: #7f91ff; } }
+* { box-sizing: border-box; }
+body { margin: 0; height: 100dvh; display: grid; grid-template-columns: 1fr 340px; background: var(--bg); color: var(--text); font: 16px Barlow, system-ui, sans-serif; }
+main, aside { min-height: 0; padding: 16px; }
+aside { display: flex; flex-direction: column; gap: 8px; background: var(--panel); }
+video { width: 100%; max-height: calc(100% - 64px); aspect-ratio: 16/9; background: #000; }
+h1 { margin: 12px 0 0; font: 600 2rem 'Barlow Condensed', sans-serif; }
+select, input, button { font: inherit; color: inherit; background: var(--bg); border: 0; border-radius: 4px; padding: 10px; }
+ol { list-style: none; margin: 0; padding: 0; overflow: auto; flex: 1; }
+li button { display: flex; gap: 12px; width: 100%; text-align: left; background: none; cursor: pointer; }
+li b { min-width: 2.5em; font: 600 1.3rem 'Barlow Condensed', sans-serif; color: var(--muted); }
+li button[aria-current] { background: var(--accent); color: var(--panel); }
+li button[aria-current] b { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); }
+#status { color: var(--muted); }
+@media (max-width: 760px) { body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; } main { padding: 0 0 8px; } h1, #status { padding: 0 16px; } }
+</style>
+</head>
+<body>
+<main>
+  <video id="video" controls playsinline></video>
+  <h1 id="now">Pick a channel</h1>
+  <div id="status" role="status"></div>
+</main>
+<aside>
+  <select id="category" aria-label="Category"></select>
+  <input id="search" type="search" placeholder="Search this category" aria-label="Search this category">
+  <ol id="channels"></ol>
+</aside>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const say = msg => $('status').textContent = msg;
+let channels = [], current, hls;
+
+async function get(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(await res.text());
+  return res.json();
+}
+
+function draw() {
+  const term = $('search').value.toLowerCase();
+  $('channels').replaceChildren(...channels.map((c, i) => [c, i + 1])
+    .filter(([c]) => c.name.toLowerCase().includes(term))
+    .map(([c, n]) => {
+      const li = document.createElement('li'), btn = document.createElement('button'),
+        num = document.createElement('b'), name = document.createElement('span');
+      num.textContent = n;
+      name.textContent = c.name;
+      if (c.id === current) btn.setAttribute('aria-current', 'true');
+      btn.append(num, name);
+      btn.onclick = () => play(c);
+      li.append(btn);
+      return li;
+    }));
+}
+
+function play(c) {
+  current = c.id;
+  $('now').textContent = c.name;
+  say('Loading…');
+  draw();
+  const video = $('video'), src = '/api/play?id=' + c.id;
+  hls?.destroy();
+  if (window.Hls && Hls.isSupported()) {
+    hls = new Hls();
+    hls.on(Hls.Events.ERROR, (_, d) => {
+      if (d.fatal) say(d.response?.data || 'This channel can’t play (' + d.details + ').');
+    });
+    hls.loadSource(src);
+    hls.attachMedia(video);
+  } else video.src = src;
+  video.play().catch(() => {});
+}
+
+async function load() {
+  say('Loading channels…');
+  try {
+    channels = await get('/api/channels?id=' + $('category').value);
+    say(channels.length ? '' : 'No channels in this category.');
+    draw();
+  } catch (e) { say(e.message); }
+}
+
+$('category').onchange = load;
+$('search').oninput = draw;
+$('video').onplaying = () => say('');
+
+get('/api/categories').then(list => {
+  $('category').replaceChildren(...list.map(c => new Option(c.name, c.id)));
+  load();
+}).catch(e => say(e.message));
+</script>
+</body>
+</html>
